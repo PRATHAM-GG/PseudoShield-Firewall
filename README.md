@@ -1,17 +1,32 @@
-# pseudoshield
+# PseudoShield Firewall
 
-A new Flutter project.
+Android per-app network firewall. Block or allow internet access for individual apps. Block websites via NextDNS.
 
-## Getting Started
+## Features
+- Per-app ALLOW/BLOCK for Wi-Fi and mobile data
+- Domain blocking via NextDNS + Android Private DNS
+- Sinkhole VPN (blocked apps trapped, allowed apps bypass at native speed)
+- Auto-arm on untrusted Wi-Fi networks
+- Trusted SSIDs whitelist
+- Schedule-based rules
+- Firebase Auth
 
-This project is a starting point for a Flutter application.
+## Setup
+1. Clone repo
+2. `flutter pub get`
+3. Configure Firebase (add `google-services.json` to `android/app/`)
+4. `flutter build apk --release`
+5. Install: `adb install -r build/app/outputs/flutter-apk/app-release.apk`
 
-A few resources to get you started if this is your first Flutter project:
+## NextDNS Setup
+1. Create account at nextdns.io
+2. Get Profile ID + API Key
+3. Phone: Settings → Private DNS → `<profileId>.dns.nextdns.io`
+4. Chrome: Settings → Privacy → Use secure DNS → Off
+5. App: Blocklist tab → gear icon → enter credentials → Save
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Tech Stack
+Flutter, Kotlin, Android VpnService, NextDNS, Firebase Auth
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## License
+MIT
